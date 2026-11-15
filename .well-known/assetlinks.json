@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.mongddangsigtag.app",
+      "sha256_cert_fingerprints": [
+        "7E:B6:05:71:E7:8B:82:97:7A:33:8B:3F:C3:AC:BA:72:9D:1B:62:92:47:31:B3:25:F8:99:23:EF:18:B6:56:27"
+      ]
+    }
+  }
+]

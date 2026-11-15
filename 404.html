@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>몽땅식탁</title>
+    <link rel="icon" href="/img/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+    <style>
+        :root { --point: #fbba00; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            color: #222; line-height: 1.7; background: #fffdf5;
+            -webkit-font-smoothing: antialiased;
+        }
+        main { max-width: 480px; margin: 0 auto; padding: 72px 20px 48px; text-align: center; }
+        main img { height: 56px; margin-bottom: 20px; }
+        h1 { font-size: 24px; font-weight: 800; }
+        p { margin-top: 10px; color: #666; font-size: 16px; }
+        .code {
+            margin: 28px auto 0; padding: 18px 12px; background: #fff6dc; border-radius: 12px;
+            font-size: 30px; font-weight: 800; letter-spacing: 6px;
+        }
+        .code small { display: block; font-size: 13px; font-weight: 500; letter-spacing: 0; color: #888; }
+        .btn {
+            display: block; text-decoration: none; font-weight: 700; font-size: 17px;
+            padding: 16px 24px; border-radius: 12px; margin-top: 12px; color: #000;
+        }
+        .btn.primary { background: var(--point); margin-top: 28px; }
+        .btn.store { background: #fff; border: 1px solid #e6dfc6; }
+        .hint { margin-top: 24px; font-size: 14px; color: #888; }
+        footer { text-align: center; padding: 24px 20px 60px; color: #999; font-size: 14px; }
+        [hidden] { display: none !important; }
+    </style>
+</head>
+<body>
+    <main id="invite" hidden>
+        <img src="/img/logo.svg" alt="몽땅식탁 로고">
+        <h1>밥상모임에 초대받았어요</h1>
+        <p>몽땅식탁 앱에서 초대를 확인하고 참여해 보세요.</p>
+        <div class="code"><small>초대코드</small><span id="code"></span></div>
+        <a class="btn primary" id="open" href="#">앱에서 열기</a>
+        <a class="btn store" id="appstore" href="https://apps.apple.com/kr/app/id6759852020">App Store에서 받기</a>
+        <a class="btn store" id="playstore" href="https://play.google.com/store/apps/details?id=com.mongddangsigtag.app">Google Play에서 받기</a>
+        <p class="hint">앱을 새로 설치했다면 이 링크를 다시 누르거나, 앱의 [밥상모임 → 코드로 참여하기]에 위 초대코드를 입력해 주세요.</p>
+    </main>
+    <main id="notfound" hidden>
+        <img src="/img/logo.svg" alt="몽땅식탁 로고">
+        <h1>페이지를 찾을 수 없어요</h1>
+        <p>주소가 바뀌었거나 없는 페이지예요.</p>
+        <a class="btn primary" href="/">몽땅식탁 홈으로</a>
+    </main>
+    <footer>© 2023–2026 몽땅식탁 주식회사. All rights reserved.</footer>
+    <script>
+        (function () {
+            var match = location.pathname.match(/^\/join\/([A-Za-z0-9]{6})\/?$/);
+            if (!match) {
+                document.getElementById('notfound').hidden = false;
+                return;
+            }
+            var code = match[1].toUpperCase();
+            var ua = navigator.userAgent;
+            document.title = '몽땅식탁 밥상모임 초대';
+            document.getElementById('code').textContent = code;
+            document.getElementById('open').href = 'com.mongddangsigtag.app://join/' + code;
+            if (/Android/i.test(ua)) document.getElementById('appstore').hidden = true;
+            if (/iPhone|iPad|iPod/i.test(ua)) document.getElementById('playstore').hidden = true;
+            document.getElementById('invite').hidden = false;
+        })();
+    </script>
+</body>
+</html>

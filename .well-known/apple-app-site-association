@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "35ZLY2NA22.com.mongddangsigtag.app",
+          "35ZLY2NA22.com.mongddangsigtag.app.dev"
+        ],
+        "components": [
+          { "/": "/join/*" }
+        ]
+      }
+    ]
+  }
+}
